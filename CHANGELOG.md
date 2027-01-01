@@ -4,6 +4,9 @@ Newest first. Versions with `-beta` are still being tested. The game code comes 
 
 ## Unreleased
 
+**Added on January 1, 2027**
+- **A Windows builder.** Double-click one file, choose your ROM, and the finished package is in a folder with the steps to install it on the Xbox. No Python needed. It is an extra download for 0.1.0-beta.1; the app is the same. It works with the v3.1.5 patch from before the evening of December 31, not with 3.1.5B. Tested on Windows 11: the game file is identical to the one from the ROM script.
+
 **Still to check, on a real Xbox Series X or S**
 - [ ] The app installs and starts
 - [ ] Both cores are listed, and the game loads

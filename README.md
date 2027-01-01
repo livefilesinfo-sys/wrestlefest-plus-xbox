@@ -25,7 +25,24 @@ No experience needed. Allow about 30 minutes, more if your Xbox isn't in Develop
 - A Windows, Mac or Linux computer on the same home network as the Xbox
 - Your own **`wwfwfest.zip`** (WWF WrestleFest, World version) and the **WrestleFest Plus patch, v3.1.5**, from [the author's page](https://heybotgaming.itch.io/wrestlefest-plus). It was refreshed on December 31, 2026 under the same number, so download it again if yours is older. Take the download called **WrestleFest Plus Patch (MAME build, Windows)**, also on a Mac or Linux. They are not in this repo and can't be provided here.
 
+### On Windows: double-click and done
+
+Nothing to install and nothing to type. Windows 10 or 11.
+
+1. **[Download the Windows builder](https://github.com/livefilesinfo-sys/wrestlefest-plus-xbox/releases/download/v0.1.0-beta.1/WrestleFestPlus-Xbox-Windows-Builder.zip)**. Right-click the zip and choose **Extract All**.
+2. Open the new folder and double-click **`BUILD_FOR_XBOX`**. Windows may ask whether you want to run it, because it came from the internet.
+3. Choose your `wwfwfest.zip` in the window that opens. Don't unzip it. The builder finds the patch by itself if its zip is in your **Downloads** folder or next to the builder. If not, it asks for it.
+4. Wait about a minute. The folder **`READY_FOR_XBOX`** opens, with the two app files, the finished game and **`HOW_TO_INSTALL_ON_XBOX`**.
+
+Then go on with [Step 3](#step-3-connect-to-the-xbox) below. All the files you need are in `READY_FOR_XBOX`.
+
+The builder takes only the v3.1.5 patch from before the evening of December 31, 2026, not 3.1.5B. It downloads nothing and never runs anything from the patch. You can read what it does in [`windows/`](windows).
+
+**On a Mac or Linux,** do all the steps below.
+
 ### Step 1. Put everything in one folder
+
+Mac and Linux. On Windows the builder above does Steps 1 and 2.
 
 1. **[Download the Xbox version](https://github.com/livefilesinfo-sys/wrestlefest-plus-xbox/releases/download/v0.1.0-beta.1/WrestleFestPlus-Xbox.zip)** and unzip it.
 2. Open the **WrestleFestPlus-Xbox** folder. The right one has a file called `make_rom.py` in it.
@@ -48,23 +65,6 @@ WrestleFestPlus-Xbox
 **Already have `wwfwfestp.zip` from the PS4 version 0.1.1 or 0.2.0-beta.2?** It is the same file. Use it and go to Step 3.
 
 Click your system:
-
-<details>
-<summary><b>Windows</b></summary>
-
-1. Install Python from **[python.org/downloads](https://www.python.org/downloads/)**. Click the big download button, open the file and click **Install**.
-2. Open the **WrestleFestPlus-Xbox** folder. Click the empty part of the address bar at the top of the window, type `cmd` and press **Enter**. A black window opens.
-3. Copy this line, right-click in the black window to paste it, and press **Enter**:
-
-```
-python make_rom.py wwfwfest.zip . wwfwfestp.zip
-```
-
-The first time, Python may ask a question or finish installing itself. Answer **Y**, and run the line again if nothing else happens.
-
-Windows may show `wwfwfest.zip` as just `wwfwfest`. That's normal, don't rename it.
-
-</details>
 
 <details>
 <summary><b>Mac</b></summary>
@@ -144,13 +144,15 @@ If the menu looks plain and has no icons, open **Main Menu â†’ Online Updater â†
 
 **Updating later**
 - **New version here:** install the new app file the same way, over the old one. Don't remove the old app first, because that deletes your unlocks.
-- **New WrestleFest Plus patch:** repeat Steps 1 and 2 with the new patch, then replace `wwfwfestp.zip` on the Xbox.
+- **New WrestleFest Plus patch:** make a new game file with the new patch (Steps 1 and 2, or a new Windows builder), then replace `wwfwfestp.zip` on the Xbox.
 
 ### If something goes wrong
 
 | What you see | What to do |
 |---|---|
-| `python` is not recognized, or not found | Install Python (Step 2), then close the black window and open it again |
+| Windows builder: "another version of the patch" | It works only with the v3.1.5 files from before the evening of December 31, 2026 |
+| Windows builder: nothing happens, or "unzip the download first" | Right-click the zip, choose **Extract All**, and start `BUILD_FOR_XBOX` from the new folder |
+| `python3` is not found | Install Python (Step 2), then close the window and open it again |
 | `can't open file ... make_rom.py` | The window is in the wrong folder. Open it from the folder that has `make_rom.py` in it |
 | `wwfwfest.zip not found` | Your ROM isn't in that folder, or has another name |
 | `install.ps1 not found` | The patch isn't in the folder, or is still zipped |
@@ -261,6 +263,7 @@ Open an issue with your Xbox model (Series X or S), the core (STABLE or ONLINE B
 | `scripts/make_package.py` | adds the cores to RetroArch's official app |
 | `scripts/check_package.py` | checks the finished app file |
 | `scripts/make_rom.py` | builds the ROM from your files |
+| `windows/` | the double-click builder for Windows |
 | `src/` | small pieces the cores need on the Xbox |
 | `.github/workflows/release.yml` | builds a version and publishes the download |
 
