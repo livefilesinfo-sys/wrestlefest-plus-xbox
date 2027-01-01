@@ -1,0 +1,51 @@
+PUT WRESTLEFEST PLUS ON YOUR XBOX SERIES X OR S                    @VER@
+
+This is a beta. It has not been run on a real Xbox yet.
+
+THIS FOLDER HAS
+  1_RetroArch_WrestleFestPlus_Xbox.appx    the app, with both versions inside
+  2_Microsoft.VCLibs.x64.14.00.appx        a Microsoft file the app needs
+  wwfwfestp.zip                            the game. Don't unzip or rename it.
+
+YOU NEED
+  - An Xbox Series X or S already in Developer Mode
+  - The Xbox and this computer on the same home network
+
+1. CONNECT
+   On the Xbox, in Dev Home: open Remote Access Settings and turn on
+   "Enable Xbox Device Portal". Write down the address it shows, for example
+       https://192.168.1.50:11443
+   On this computer, type that address into a web browser. The browser warns
+   that the connection isn't private. That is normal for your own Xbox:
+   choose Advanced, then continue.
+
+2. INSTALL THE APP
+   Under "My games & apps" click Add.
+   Choose file 1 and click Next. When it asks for dependencies, choose file 2.
+   Click Start and wait until it says it's done.
+   It installs next to a normal RetroArch and does not replace it.
+
+3. SET IT TO "GAME" (don't skip this)
+   In Dev Home, highlight "RetroArch WrestleFest Plus", press the View button
+   (two squares) and choose View details.
+   Change App type from App to Game. Then choose Restart console.
+
+4. COPY THE GAME
+   Start the app once and close it. This makes its folders.
+   In the browser, open File explorer > LocalAppData, then the folder that
+   starts with  5f0e7c1a-3b64-4d1e-9a57-77e5f3a90315
+   then LocalState, then downloads. (No downloads folder? Stay in LocalState.)
+   Upload wwfwfestp.zip there.
+
+5. PLAY
+   Start the app. Load Core, then ONE of these:
+       WrestleFest Plus (STABLE)         normal play
+       WrestleFest Plus (ONLINE BETA)    online play with a code
+   Then Load Content > downloads > wwfwfestp.zip. If it asks: Load Archive.
+   View is coin. Menu is start.
+
+UPDATING
+   Install the new app over the old one. Don't remove the old one first:
+   that deletes your unlocks.
+
+More help: https://github.com/livefilesinfo-sys/wrestlefest-plus-xbox
