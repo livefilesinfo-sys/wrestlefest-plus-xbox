@@ -1,0 +1,77 @@
+# Builds both cores and the Xbox app from source and publishes them as a download.
+# Actions > "Publish a version" > Run workflow. Needs a "## <version> - date" section in CHANGELOG.md.
+name: Publish a version
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, as in CHANGELOG.md (0.1.0-beta.1)
+        required: true
+      any_retroarch:
+        description: Accept a newer RetroArch than the tested one
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ inputs.version }}
+      RA_ANY: ${{ inputs.any_retroarch && '1' || '' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the version
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]] || { echo "bad version"; exit 1; }
+          awk -v v="## $VERSION" 'index($0,v" ")==1{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "no section for $VERSION in CHANGELOG.md"; exit 1; }
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq osslsigncode
+          pip3 install --break-system-packages -q py7zr
+      - name: Build
+        run: |
+          set -o pipefail
+          bash scripts/build_xbox.sh "$RUNNER_TEMP/work" | tee build.log
+          { echo '```'; grep -E 'sha256|_libretro.dll|package is fine' build.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Package
+        run: |
+          D="$RUNNER_TEMP/WrestleFestPlus-Xbox"; mkdir -p "$D/licenses"
+          cp out/*.appx scripts/make_rom.py "$D/"
+          cp "$RUNNER_TEMP/work/mame/LICENSE.md" "$D/licenses/MAME2003-Plus-LICENSE.md"
+          curl -sfL -o "$D/licenses/RetroArch-GPLv3.txt" https://raw.githubusercontent.com/libretro/RetroArch/master/COPYING
+          cat > "$D/INSTALL.txt" <<EOF
+          WrestleFest Plus for Xbox Series X|S in Developer Mode - $VERSION
+
+          The guide with every step: https://github.com/$GITHUB_REPOSITORY#install-guide
+
+          1. Make the game file from your own files once (Python 3). No game files are included.
+               python3 make_rom.py wwfwfest.zip . wwfwfestp.zip
+             A wwfwfestp.zip from PS4 version 0.1.1 or 0.2.0-beta.2 is the same file.
+          2. Open the Xbox Device Portal in a browser: My games & apps, Add.
+             Choose file 1 (the app), and file 2 as its dependency.
+          3. In Dev Home, set the app type of "RetroArch WrestleFest Plus" from App to Game.
+             Restart the console.
+          4. Start the app once and close it. In the Device Portal's File explorer, open LocalAppData,
+             the folder starting with 5f0e7c1a-3b64-4d1e-9a57-77e5f3a90315, LocalState, downloads.
+             Upload wwfwfestp.zip there.
+          5. Start the app: Load Core, then Load Content. View is coin, Menu is start.
+
+          Updating: install the new app over the old one. Removing the app deletes your unlocks.
+
+          Source code: https://github.com/$GITHUB_REPOSITORY/tree/v$VERSION
+          RetroArch source code: https://github.com/libretro/RetroArch
+          Free, not for sale. MAME's license does not allow commercial use.
+          EOF
+          sed -i 's/$/\r/' "$D/INSTALL.txt"
+          (cd "$RUNNER_TEMP" && zip -9rq "$GITHUB_WORKSPACE/WrestleFestPlus-Xbox.zip" WrestleFestPlus-Xbox)
+          unzip -l WrestleFestPlus-Xbox.zip
+      - name: Publish
+        run: |
+          if [[ "$VERSION" == *-* ]]; then T="$VERSION - Xbox Series BETA"; F=--prerelease; else T="$VERSION - Xbox Series"; F=--latest; fi
+          printf '\n---\nDownload **WrestleFestPlus-Xbox.zip** below and follow the [install guide](https://github.com/%s#install-guide). No game files are included: you need your own ROM and the newest WrestleFest Plus patch.\n' "$GITHUB_REPOSITORY" >> notes.md
+          gh release create "v$VERSION" WrestleFestPlus-Xbox.zip --target "$(git rev-parse HEAD)" --title "$T" --notes-file notes.md $F
