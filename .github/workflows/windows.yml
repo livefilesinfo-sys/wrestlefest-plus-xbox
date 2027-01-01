@@ -1,0 +1,39 @@
+# Puts the Windows builder (windows/) together with the app of a version that is already published,
+# and adds it to that version's downloads. The files already there are not changed.
+# Actions > "Add the Windows builder" > Run workflow.
+name: Add the Windows builder
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published version (0.1.0-beta.1)
+        required: true
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  windows:
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      N: WrestleFestPlus-Xbox-Windows-Builder
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put it together
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]] || { echo "bad version"; exit 1; }
+          gh release download "v$VERSION" -p WrestleFestPlus-Xbox.zip -D old
+          unzip -q old/*.zip -d old
+          cp -r windows "$N"; mkdir "$N/builder/app"
+          cp old/WrestleFestPlus-Xbox/*.appx "$N/builder/app/"
+          cp -r old/WrestleFestPlus-Xbox/licenses "$N/builder/"
+          sed -i "s/@VER@/$VERSION/" "$N/READ_ME_FIRST.txt" "$N/builder/HOW_TO_INSTALL_ON_XBOX.txt"
+          zip -9rq "$N.zip" "$N"
+          unzip -l "$N.zip"
+          sha256sum "$N.zip" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release upload "v$VERSION" "$N.zip"
+          gh release view "v$VERSION" --json body -q .body > notes.md
+          printf '\n\n**On Windows?** Take **%s.zip** instead: unzip it and double-click BUILD_FOR_XBOX. It needs your own ROM and the v3.1.5 patch from before the evening of December 31, 2026 (not 3.1.5B), and makes the finished package for your Xbox.\n' "$N" >> notes.md
+          gh release edit "v$VERSION" --notes-file notes.md
