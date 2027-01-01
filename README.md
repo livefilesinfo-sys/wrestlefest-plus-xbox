@@ -15,15 +15,13 @@ The app has two cores built in:
 
 ## Install guide
 
-> **Note, December 31, 2026: wait before downloading the newest patch.** The author put out newer files this evening (the title screen says 3.1.5B). Windows Security flagged that patch download as a trojan on our PC. This may be a false alarm, but we don't know yet. Until that is cleared up, please don't download it, and don't turn off or override your antivirus to install it. This version was made and tested with the earlier v3.1.5 files, not with 3.1.5B. If you already have a working `wwfwfestp.zip`, keep using it.
-
 No experience needed. Allow about 30 minutes, more if your Xbox isn't in Developer Mode yet. **You don't have to compile anything:** the download has the finished app. Your computer only has to make the game file, and one command does that.
 
 ### What you need
 
 - An **Xbox Series X or Series S in Developer Mode**. If yours isn't yet, follow [Microsoft's guide](https://learn.microsoft.com/windows/uwp/xbox-apps/devkit-activation) first. It needs a developer account. Games from the store don't run while the Xbox is in Developer Mode, but you can switch back.
 - A Windows, Mac or Linux computer on the same home network as the Xbox
-- Your own **`wwfwfest.zip`** (WWF WrestleFest, World version) and the **WrestleFest Plus patch, v3.1.5**, from [the author's page](https://heybotgaming.itch.io/wrestlefest-plus). It was refreshed on December 31, 2026 under the same number, so download it again if yours is older. Take the download called **WrestleFest Plus Patch (MAME build, Windows)**, also on a Mac or Linux. They are not in this repo and can't be provided here.
+- Your own **`wwfwfest.zip`** (WWF WrestleFest, World version) and the **WrestleFest Plus patch, v3.1.5**, from [the author's page](https://heybotgaming.itch.io/wrestlefest-plus). Use the v3.1.5 files from before the evening of December 31, 2026. Later files show 3.1.5B on the title screen, and this version isn't made for them. The file is called **WrestleFest Plus Patch (MAME build, Windows)**, also on a Mac or Linux. They are not in this repo and can't be provided here.
 
 ### On Windows: double-click and done
 
