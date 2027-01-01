@@ -15,6 +15,8 @@ The app has two cores built in:
 
 ## Install guide
 
+> **Note, December 31, 2026: wait before downloading the newest patch.** The author put out newer files this evening (the title screen says 3.1.5B). Windows Security flagged that patch download as a trojan on our PC. This may be a false alarm, but we don't know yet. Until that is cleared up, please don't download it, and don't turn off or override your antivirus to install it. This version was made and tested with the earlier v3.1.5 files, not with 3.1.5B. If you already have a working `wwfwfestp.zip`, keep using it.
+
 No experience needed. Allow about 30 minutes, more if your Xbox isn't in Developer Mode yet. **You don't have to compile anything:** the download has the finished app. Your computer only has to make the game file, and one command does that.
 
 ### What you need
